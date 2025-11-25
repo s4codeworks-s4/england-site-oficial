@@ -6,7 +6,7 @@ This is a static website for the England football team showcasing team informati
 ## Project Structure
 - **Frontend**: Pure HTML/CSS/JavaScript using Tailwind CSS framework
 - **Server**: Python HTTP server for serving static files
-- **Deployment**: Configured for autoscale deployment on Replit
+- **Deployment**: Configured for static deployment on Replit
 
 ## Key Files
 - `index.html` - Main landing page with team overview and latest match
@@ -36,12 +36,14 @@ The project runs automatically via the configured workflow:
 - URL: Available at port 5000
 - All static assets are served correctly with cache control headers
 
-## Recent Changes (2025-09-23)
+## Recent Changes (2025-11-25)
 - Imported from GitHub and configured for Replit environment
+- Installed Python 3.11 module
 - Set up Python HTTP server with proper cache control headers
 - Configured workflow to serve on port 5000 with webview output
-- Set up autoscale deployment configuration
-- Verified all functionality works correctly (navigation, drawers, video player)
+- Set up static deployment configuration (deployment target: static, public_dir: .)
+- Created .gitignore file with Python-specific patterns
+- Verified all functionality works correctly (navigation, drawers, video player, asset loading)
 
 ## Architecture Notes
 - Static website with no backend dependencies
