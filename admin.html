@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Administração - England MamoBall</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-7xl">
+        <!-- Header -->
+        <header class="mb-8">
+            <div class="flex items-center gap-4 mb-2">
+                <div class="bg-slate-900 rounded-full p-3">
+                    <img src="logo-england.svg" alt="England Logo" class="h-8 w-auto">
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold text-slate-900">Painel de Administração</h1>
+                    <p class="text-sm text-slate-600">England MamoBall</p>
+                </div>
+            </div>
+            <a href="index.html" class="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 transition">
+                <i data-feather="arrow-left" class="h-4 w-4"></i>
+                Voltar para o site
+            </a>
+        </header>
+
+        <!-- Success/Error Messages -->
+        <div id="message-container" class="mb-6 hidden">
+            <div id="message" class="rounded-lg p-4 text-sm font-medium"></div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid gap-8 lg:grid-cols-2">
+            <!-- Seção 1: Cards de Status -->
+            <section class="bg-white rounded-2xl shadow-lg p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-blue-100 rounded-full p-2">
+                        <i data-feather="trending-up" class="h-5 w-5 text-blue-600"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900">Cards de Status Atuais</h2>
+                </div>
+
+                <form id="status-cards-form" class="space-y-6">
+                    <!-- Sequência -->
+                    <div>
+                        <label for="sequence-value" class="block text-sm font-semibold text-slate-700 mb-2">
+                            Sequência <span class="text-slate-400 font-normal">(ex: "6 vitórias" ou "3 derrotas")</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="sequence-value" 
+                            name="sequence-value"
+                            placeholder="6 vitórias"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                            required
+                        >
+                        <p class="mt-1 text-xs text-slate-500">Aparecerá no card como o valor principal</p>
+                    </div>
+
+                    <!-- Destaque (MVP) -->
+                    <div>
+                        <label for="highlight-value" class="block text-sm font-semibold text-slate-700 mb-2">
+                            Destaque (MVP) <span class="text-slate-400 font-normal">(ex: "R. Gallagher" ou "Jogador X")</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="highlight-value" 
+                            name="highlight-value"
+                            placeholder="R. Gallagher"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                            required
+                        >
+                        <p class="mt-1 text-xs text-slate-500">Nome do jogador em destaque</p>
+                    </div>
+
+                    <!-- Placar Médio -->
+                    <div>
+                        <label for="average-goals" class="block text-sm font-semibold text-slate-700 mb-2">
+                            Placar Médio <span class="text-slate-400 font-normal">(ex: "3.4 gols" ou "2.0 gols")</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="average-goals" 
+                            name="average-goals"
+                            placeholder="3.4 gols"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                            required
+                        >
+                        <p class="mt-1 text-xs text-slate-500">Média de gols marcados</p>
+                    </div>
+
+                    <!-- Botão Salvar -->
+                    <button 
+                        type="submit"
+                        class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold py-3 px-6 rounded-xl hover:from-blue-700 hover:to-blue-800 transition shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2"
+                    >
+                        <i data-feather="save" class="h-5 w-5"></i>
+                        Salvar Cards
+                    </button>
+                </form>
+            </section>
+
+            <!-- Seção 2: Próximo Desafio -->
+            <section class="bg-white rounded-2xl shadow-lg p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-red-100 rounded-full p-2">
+                        <i data-feather="calendar" class="h-5 w-5 text-red-600"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900">Configuração do Próximo Desafio</h2>
+                </div>
+
+                <form id="next-match-form" class="space-y-6">
+                    <!-- Nome do Rival -->
+                    <div>
+                        <label for="rival-name" class="block text-sm font-semibold text-slate-700 mb-2">
+                            Nome do Rival <span class="text-slate-400 font-normal">(ex: "Brasil" ou "Rival TBD")</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="rival-name" 
+                            name="rival-name"
+                            placeholder="Rival TBD"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+                            required
+                        >
+                    </div>
+
+                    <!-- URL da Logo do Rival -->
+                    <div>
+                        <label for="rival-logo-url" class="block text-sm font-semibold text-slate-700 mb-2">
+                            URL da Logo do Rival <span class="text-slate-400 font-normal">(URL direta da imagem)</span>
+                        </label>
+                        <input 
+                            type="url" 
+                            id="rival-logo-url" 
+                            name="rival-logo-url"
+                            placeholder="https://exemplo.com/logo.png"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+                        >
+                        <p class="mt-1 text-xs text-slate-500">Deixe vazio para usar o ícone padrão de escudo</p>
+                    </div>
+
+                    <!-- Kickoff Dia -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="kickoff-day" class="block text-sm font-semibold text-slate-700 mb-2">
+                                Kickoff (Dia) <span class="text-slate-400 font-normal">(ex: "Sábado")</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="kickoff-day" 
+                                name="kickoff-day"
+                                placeholder="Sábado"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+                                required
+                            >
+                        </div>
+
+                        <!-- Kickoff Hora -->
+                        <div>
+                            <label for="kickoff-time" class="block text-sm font-semibold text-slate-700 mb-2">
+                                Kickoff (Hora) <span class="text-slate-400 font-normal">(ex: "21h GMT")</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="kickoff-time" 
+                                name="kickoff-time"
+                                placeholder="21h GMT"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Formato -->
+                    <div>
+                        <label for="match-format" class="block text-sm font-semibold text-slate-700 mb-2">
+                            Formato <span class="text-slate-400 font-normal">(ex: "MD3 • Série longa")</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="match-format" 
+                            name="match-format"
+                            placeholder="MD3 • Série longa"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+                            required
+                        >
+                    </div>
+
+                    <!-- Matchday -->
+                    <div>
+                        <label for="matchday" class="block text-sm font-semibold text-slate-700 mb-2">
+                            Matchday <span class="text-slate-400 font-normal">(ex: "14" ou "15")</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="matchday" 
+                            name="matchday"
+                            placeholder="14"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+                            required
+                        >
+                    </div>
+
+                    <!-- Botão Salvar -->
+                    <button 
+                        type="submit"
+                        class="w-full bg-gradient-to-r from-red-600 to-red-700 text-white font-semibold py-3 px-6 rounded-xl hover:from-red-700 hover:to-red-800 transition shadow-lg shadow-red-500/25 flex items-center justify-center gap-2"
+                    >
+                        <i data-feather="save" class="h-5 w-5"></i>
+                        Salvar Desafio
+                    </button>
+                </form>
+            </section>
+        </div>
+
+        <!-- Preview Section -->
+        <section class="mt-8 bg-white rounded-2xl shadow-lg p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-green-100 rounded-full p-2">
+                    <i data-feather="eye" class="h-5 w-5 text-green-600"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Preview dos Dados Atuais</h2>
+            </div>
+            <div id="preview-container" class="space-y-4 text-sm text-slate-700">
+                <p class="text-slate-500">Carregando dados salvos...</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Inicializar ícones
+        feather.replace();
+
+        // Função para mostrar mensagens
+        function showMessage(message, type = 'success') {
+            const container = document.getElementById('message-container');
+            const messageEl = document.getElementById('message');
+            
+            container.classList.remove('hidden');
+            messageEl.textContent = message;
+            messageEl.className = `rounded-lg p-4 text-sm font-medium ${
+                type === 'success' 
+                    ? 'bg-green-100 text-green-800 border border-green-200' 
+                    : 'bg-red-100 text-red-800 border border-red-200'
+            }`;
+            
+            setTimeout(() => {
+                container.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Função para carregar dados salvos
+        function loadSavedData() {
+            // Carregar cards de status
+            const statusData = JSON.parse(localStorage.getItem('england-status-cards') || '{}');
+            if (statusData.sequence) document.getElementById('sequence-value').value = statusData.sequence;
+            if (statusData.highlight) document.getElementById('highlight-value').value = statusData.highlight;
+            if (statusData.averageGoals) document.getElementById('average-goals').value = statusData.averageGoals;
+
+            // Carregar próximo desafio
+            const matchData = JSON.parse(localStorage.getItem('england-next-match') || '{}');
+            if (matchData.rivalName) document.getElementById('rival-name').value = matchData.rivalName;
+            if (matchData.rivalLogoUrl) document.getElementById('rival-logo-url').value = matchData.rivalLogoUrl;
+            if (matchData.kickoffDay) document.getElementById('kickoff-day').value = matchData.kickoffDay;
+            if (matchData.kickoffTime) document.getElementById('kickoff-time').value = matchData.kickoffTime;
+            if (matchData.format) document.getElementById('match-format').value = matchData.format;
+            if (matchData.matchday) document.getElementById('matchday').value = matchData.matchday;
+
+            updatePreview();
+        }
+
+        // Função para atualizar preview
+        function updatePreview() {
+            const statusData = JSON.parse(localStorage.getItem('england-status-cards') || '{}');
+            const matchData = JSON.parse(localStorage.getItem('england-next-match') || '{}');
+            
+            const preview = document.getElementById('preview-container');
+            
+            let html = '<div class="grid gap-4 sm:grid-cols-2">';
+            
+            // Cards de Status
+            html += '<div class="bg-slate-50 rounded-xl p-4 border border-slate-200">';
+            html += '<h3 class="font-semibold text-slate-900 mb-3">Cards de Status</h3>';
+            html += '<div class="space-y-2 text-xs">';
+            html += `<p><span class="font-semibold">Sequência:</span> ${statusData.sequence || 'Não definido'}</p>`;
+            html += `<p><span class="font-semibold">Destaque:</span> ${statusData.highlight || 'Não definido'}</p>`;
+            html += `<p><span class="font-semibold">Placar Médio:</span> ${statusData.averageGoals || 'Não definido'}</p>`;
+            html += '</div></div>';
+            
+            // Próximo Desafio
+            html += '<div class="bg-slate-50 rounded-xl p-4 border border-slate-200">';
+            html += '<h3 class="font-semibold text-slate-900 mb-3">Próximo Desafio</h3>';
+            html += '<div class="space-y-2 text-xs">';
+            html += `<p><span class="font-semibold">Rival:</span> ${matchData.rivalName || 'Não definido'}</p>`;
+            html += `<p><span class="font-semibold">Logo URL:</span> ${matchData.rivalLogoUrl || 'Usando padrão'}</p>`;
+            html += `<p><span class="font-semibold">Kickoff:</span> ${matchData.kickoffDay || ''} ${matchData.kickoffTime || ''}</p>`;
+            html += `<p><span class="font-semibold">Formato:</span> ${matchData.format || 'Não definido'}</p>`;
+            html += `<p><span class="font-semibold">Matchday:</span> ${matchData.matchday || 'Não definido'}</p>`;
+            html += '</div></div>';
+            
+            html += '</div>';
+            
+            preview.innerHTML = html;
+        }
+
+        // Formulário de Cards de Status
+        document.getElementById('status-cards-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const data = {
+                sequence: document.getElementById('sequence-value').value.trim(),
+                highlight: document.getElementById('highlight-value').value.trim(),
+                averageGoals: document.getElementById('average-goals').value.trim()
+            };
+            
+            localStorage.setItem('england-status-cards', JSON.stringify(data));
+            showMessage('Cards de status salvos com sucesso!', 'success');
+            updatePreview();
+            feather.replace();
+        });
+
+        // Formulário de Próximo Desafio
+        document.getElementById('next-match-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const data = {
+                rivalName: document.getElementById('rival-name').value.trim(),
+                rivalLogoUrl: document.getElementById('rival-logo-url').value.trim(),
+                kickoffDay: document.getElementById('kickoff-day').value.trim(),
+                kickoffTime: document.getElementById('kickoff-time').value.trim(),
+                format: document.getElementById('match-format').value.trim(),
+                matchday: document.getElementById('matchday').value.trim()
+            };
+            
+            localStorage.setItem('england-next-match', JSON.stringify(data));
+            showMessage('Configuração do próximo desafio salva com sucesso!', 'success');
+            updatePreview();
+            feather.replace();
+        });
+
+        // Carregar dados ao inicializar
+        loadSavedData();
+    </script>
+</body>
+</html>
+
