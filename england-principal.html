@@ -10,12 +10,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://unpkg.com/feather-icons@4.29.0/dist/feather.min.js"></script>
 </head>
 <body class="bg-white text-slate-800 antialiased">
 
     <!-- Header - Material 3 Expressive Design -->
-    <header class="sticky top-0 bg-white/80 backdrop-blur-xl border-b border-slate-200/50 z-20">
+    <header class="sticky top-0 bg-white/90 backdrop-blur-xl border-b border-slate-200/50 z-20">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Logo Container -->
@@ -39,16 +39,14 @@
                 <div class="md:hidden">
                     <button id="mobile-menu-button" class="inline-flex items-center justify-center p-3 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200">
                         <span class="sr-only">Abrir menu principal</span>
-                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-                        </svg>
+                        <i data-feather="menu" class="h-5 w-5"></i>
                     </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Mobile Full-screen Menu - Material 3 Expressive -->
+    <!-- Mobile Full-screen Menu -->
     <div id="mobile-menu" class="fixed inset-0 z-30 hidden">
         <div class="absolute inset-0 bg-white/95 backdrop-blur-sm"></div>
         <div class="relative h-full w-full flex flex-col">
@@ -61,9 +59,7 @@
                 </div>
                 <button id="close-mobile-menu-button" class="p-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-full transition-all duration-200">
                     <span class="sr-only">Fechar menu</span>
-                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+                    <i data-feather="x" class="h-5 w-5"></i>
                 </button>
             </div>
             <nav class="flex-1 overflow-y-auto p-6">
@@ -76,85 +72,112 @@
     </div>
 
     <main>
-        <!-- Hero Section - Minimalista Moderno -->
-        <section class="flex items-center justify-center min-h-[50vh] bg-white border-b border-slate-100">
-            <div class="w-full max-w-lg mx-auto px-4 text-center">
-                <h1 class="text-5xl font-extrabold tracking-tight text-slate-900 mb-4">England</h1>
-                <p class="text-2xl text-slate-500 mb-2">Seleção Principal</p>
-                <p class="text-base text-slate-600 mb-8">Veja o elenco, partidas e estatísticas da categoria principal da England.</p>
-                <a href="#elenco" class="bg-slate-900 text-white px-7 py-3 rounded-full font-semibold text-base hover:bg-slate-800 transition">Ver Elenco</a>
+        <!-- Hero Section - Modern Gradient -->
+        <section class="section-modern gradient-mesh relative overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-3xl mx-auto">
+                    <div class="inline-flex items-center gap-2 modern-badge mb-6 bg-white/20 border-white/30 text-white backdrop-blur-md">
+                        <i data-feather="shield" class="h-4 w-4"></i>
+                        <span>England</span>
+                    </div>
+                    <h1 class="heading-responsive text-white mb-4">
+                        Seleção Principal
+                    </h1>
+                    <p class="text-responsive text-white/85 mb-8 max-w-2xl mx-auto">
+                        Conheça os jogadores que representam a England nas competições oficiais de MamoBall
+                    </p>
+                    <a href="#elenco" class="btn-modern btn-primary-modern inline-flex items-center gap-2">
+                        <i data-feather="arrow-down" class="h-5 w-5"></i>
+                        <span>Ver Elenco</span>
+                    </a>
+                </div>
             </div>
         </section>
 
-        <!-- Latest Match Section - Material 3 Expressive -->
-        <section class="py-20 sm:py-24 bg-gradient-to-b from-white to-slate-50">
+        <!-- Latest Match Section - Ultra Modern -->
+        <section class="section-modern bg-gradient-to-b from-white to-slate-50/50">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Section Header -->
-                <div class="text-center mb-16">
-                    <div class="inline-flex items-center px-4 py-2 bg-red-50 border border-red-200 rounded-full mb-4">
-                        <i data-feather="trophy" class="h-4 w-4 mr-2 text-red-700"></i><span class="text-red-700 font-medium text-sm">ÚLTIMA PARTIDA</span>
+                <div class="text-center mb-12 sm:mb-16">
+                    <div class="inline-flex items-center gap-2 modern-badge mb-6">
+                        <i data-feather="award" class="h-4 w-4"></i>
+                        <span>Última Partida</span>
                     </div>
-                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-4">England Principal</h2>
-                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">Confira os detalhes e estatísticas do último confronto da nossa seleção principal</p>
+                    <h2 class="heading-responsive text-slate-900 mb-4">
+                        Resultado Recente
+                    </h2>
+                    <p class="text-responsive text-slate-600 max-w-2xl mx-auto">
+                        Confira o desempenho da England Principal no último confronto
+                    </p>
                 </div>
                 
                 <!-- Match Card -->
                 <div class="max-w-5xl mx-auto">
-                    <!-- Match Container -->
-                    <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                    <div class="modern-match-card glass-card overflow-hidden">
                         <!-- Score Section -->
-                        <div class="bg-gradient-to-r from-blue-50 via-white to-slate-50 p-8 sm:p-12">
-                            <div class="flex items-center justify-center">
+                        <div class="relative p-6 sm:p-10 bg-gradient-to-br from-slate-50/50 to-white/50">
+                            <!-- Match Badge -->
+                            <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+                                <span class="modern-badge text-xs bg-yellow-50 border-yellow-200 text-yellow-700">
+                                    <i data-feather="calendar" class="h-3 w-3"></i>
+                                    Novembro 2025
+                                </span>
+                                <span class="modern-badge text-xs bg-yellow-50 border-yellow-200 text-yellow-700">
+                                    <i data-feather="activity" class="h-3 w-3"></i>
+                                    Empate
+                                </span>
+                            </div>
+
+                            <!-- Teams Grid -->
+                            <div class="grid grid-cols-[1fr_auto_1fr] gap-4 sm:gap-8 items-center">
                                 <!-- England Team -->
-                                <div class="flex flex-col items-center flex-1">
-                                    <div class="relative">
-                                        <div class="bg-gradient-to-br from-slate-900 to-slate-700 rounded-full p-4 shadow-xl">
-                                            <img src="logo-england.svg" alt="England Logo" class="h-16 sm:h-20 w-auto">
-                                        </div>
-                                        <div class="absolute -top-2 -right-2 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full">ENG</div>
+                                <div class="flex flex-col items-center text-center">
+                                    <div class="team-logo-modern mb-4">
+                                        <img src="logo-england.svg" alt="England" class="h-full w-full object-contain">
                                     </div>
-                                    <span class="text-xl sm:text-2xl font-bold text-slate-900 mt-4">England</span>
-                                    <span class="text-sm text-slate-600">Principal</span>
+                                    <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">England</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 font-medium">Principal</p>
                                 </div>
-                                
+
                                 <!-- Score -->
-                                <div class="flex flex-col items-center px-6 sm:px-8">
-                                    <div class="flex items-center space-x-4 mb-2">
-                                        <span class="text-5xl sm:text-6xl font-bold text-slate-900">2</span>
-                                        <div class="flex flex-col items-center">
-                                            <div class="w-8 h-1 bg-slate-300 rounded-full mb-1"></div>
-                                            <div class="w-8 h-1 bg-slate-300 rounded-full"></div>
+                                <div class="flex flex-col items-center px-2 sm:px-4">
+                                    <div class="flex items-center gap-3 sm:gap-4">
+                                        <span class="score-display">2</span>
+                                        <div class="flex flex-col gap-1">
+                                            <div class="w-1 sm:w-1.5 h-1 sm:h-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500"></div>
+                                            <div class="w-1 sm:w-1.5 h-1 sm:h-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500"></div>
                                         </div>
-                                        <span class="text-5xl sm:text-6xl font-bold text-slate-900">2</span>
+                                        <span class="score-display">2</span>
                                     </div>
-                                    <div class="px-4 py-2 bg-yellow-100 border border-yellow-300 rounded-full">
-                                        <span class="text-yellow-700 font-medium text-sm">EMPATE</span>
+                                    <div class="mt-3 px-3 py-1.5 rounded-full bg-gradient-to-r from-yellow-500/10 to-orange-500/10 border border-yellow-200">
+                                        <span class="text-xs sm:text-sm font-bold bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent">Final</span>
                                     </div>
                                 </div>
-                                
-                                <!-- Opponent Team -->
-                                <div class="flex flex-col items-center flex-1">
-                                    <div class="relative">
-                                        <div class="bg-gradient-to-br from-slate-200 to-slate-300 rounded-full p-4 shadow-lg flex items-center justify-center h-[88px] w-[88px] sm:h-[104px] sm:w-[104px]">
-                                            <i data-feather="shield" class="h-12 w-12 sm:h-14 sm:w-14 text-slate-600"></i>
-                                        </div>
-                                        <div class="absolute -top-2 -right-2 bg-slate-500 text-white text-xs font-bold px-2 py-1 rounded-full">OPP</div>
+
+                                <!-- Opponent -->
+                                <div class="flex flex-col items-center text-center">
+                                    <div class="team-logo-modern mb-4 bg-gradient-to-br from-slate-200 to-slate-300">
+                                        <i data-feather="shield" class="h-8 w-8 sm:h-10 sm:w-10 text-slate-600"></i>
                                     </div>
-                                    <span class="text-xl sm:text-2xl font-bold text-slate-900 mt-4">Oponente</span>
-                                    <span class="text-sm text-slate-600">Time Adversário</span>
+                                    <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Oponente</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 font-medium">Adversário</p>
                                 </div>
                             </div>
                         </div>
                         
                         <!-- Video Section -->
-                        <div class="relative aspect-video bg-gradient-to-br from-slate-800 to-slate-900">
+                        <div class="video-container-modern relative aspect-video">
                             <div id="video-player-container" data-video-src="https://www.youtube.com/embed/jfKfPfyJRdk">
-                                <div id="video-fallback" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-                                    <div class="bg-white/10 backdrop-blur-sm rounded-full p-6 mb-6">
-                                        <i data-feather="video-off" class="w-12 h-12 text-white"></i>
+                                <div id="video-fallback" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
+                                    <div class="glass-card-dark rounded-3xl p-8 sm:p-10 max-w-md">
+                                        <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-6 rounded-full bg-white/10 flex items-center justify-center">
+                                            <i data-feather="video-off" class="w-8 h-8 sm:w-10 sm:h-10 text-white/70"></i>
+                                        </div>
+                                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3">Vídeo Indisponível</h3>
+                                        <p class="text-sm sm:text-base text-white/70 leading-relaxed">
+                                            Os melhores momentos serão disponibilizados em breve
+                                        </p>
                                     </div>
-                                    <h3 class="text-white text-xl font-semibold mb-2">Vídeo não disponível</h3>
-                                    <p class="text-slate-300 text-base max-w-md">Os melhores momentos desta partida serão disponibilizados em breve pela nossa equipe</p>
                                 </div>
                             </div>
                         </div>
@@ -163,426 +186,290 @@
             </div>
         </section>
 
-        <!-- Player Roster Section - Material 3 Expressive -->
-        <section class="py-20 sm:py-24 bg-white">
+        <!-- Player Roster Section - Modern Card Grid -->
+        <section id="elenco" class="section-modern bg-white">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Section Header -->
-                <div class="text-center mb-16">
-                    <div class="inline-flex items-center px-4 py-2 bg-blue-50 border border-blue-200 rounded-full mb-4">
-                        <i data-feather="users" class="h-4 w-4 mr-2 text-blue-700"></i><span class="text-blue-700 font-medium text-sm">ELENCO PRINCIPAL</span>
+                <div class="text-center mb-12 sm:mb-16">
+                    <div class="inline-flex items-center gap-2 modern-badge mb-6">
+                        <i data-feather="users" class="h-4 w-4"></i>
+                        <span>Elenco Principal</span>
                     </div>
-                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-4">Nossos Jogadores</h2>
-                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">Conheça os jogadores da categoria principal</p>
+                    <h2 class="heading-responsive text-slate-900 mb-4">
+                        Nossos Jogadores
+                    </h2>
+                    <p class="text-responsive text-slate-600 max-w-2xl mx-auto">
+                        Conheça os atletas que defendem as cores da England
+                    </p>
                 </div>
                 
-                <!-- Players Grid - Distinct Mobile/Desktop Layouts -->
-                <!-- Mobile: Single column with horizontal cards -->
-                <div class="block md:hidden space-y-4">
-                    <!-- Mobile Player Card 1 -->
-                    <div data-player-card data-player-name="Jogador 1" data-player-id="#00bkn01" data-player-position="PV" class="group cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-4 shadow-lg hover:shadow-xl hover:border-red-300 transition-all duration-200 active:scale-98">
-                        <div class="flex items-center space-x-4">
-                            <div class="relative flex-shrink-0">
-                                <div class="h-14 w-14 rounded-full bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center">
-                                    <i data-feather="user" class="h-7 w-7 text-red-600"></i>
+                <!-- Players Grid - Fully Responsive -->
+                <div class="card-grid-modern">
+                    <!-- Player Cards -->
+                    <div data-player-card data-player-name="Jogador 1" data-player-id="#00bkn01" data-player-position="PV" 
+                         class="modern-match-card glass-card cursor-pointer group hover:scale-105 transition-all duration-300 p-6 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="relative mb-4">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-indigo-100 to-purple-100 flex items-center justify-center group-hover:from-indigo-200 group-hover:to-purple-200 transition-all duration-300">
+                                    <i data-feather="user" class="h-10 w-10 text-indigo-600"></i>
                                 </div>
-                                <div class="absolute -top-1 -right-1 bg-green-500 h-3 w-3 rounded-full border-2 border-white"></div>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-lg font-bold text-slate-900">Jogador 1</h3>
-                                <div class="flex items-center justify-between mt-1">
-                                    <span class="text-sm text-slate-600">#00bkn01</span>
-                                    <span class="inline-flex items-center px-2 py-1 bg-red-100 border border-red-300 rounded-full text-xs font-bold text-red-700">PV</span>
+                                <div class="absolute -top-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
+                                    <i data-feather="check" class="h-3 w-3 text-white"></i>
                                 </div>
                             </div>
-                            <i data-feather="chevron-right" class="h-5 w-5 text-slate-400 group-hover:text-red-600 flex-shrink-0"></i>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 1</h3>
+                            <div class="modern-badge text-xs mb-2">
+                                <span>PV</span>
+                            </div>
+                            <p class="text-sm text-slate-500 font-mono">#00bkn01</p>
                         </div>
                     </div>
 
-                    <!-- Mobile Player Card 2 -->
-                    <div data-player-card data-player-name="Jogador 2" data-player-id="#00bkn02" data-player-position="PV" class="group cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-4 shadow-lg hover:shadow-xl hover:border-red-300 transition-all duration-200 active:scale-98">
-                        <div class="flex items-center space-x-4">
-                            <div class="relative flex-shrink-0">
-                                <div class="h-14 w-14 rounded-full bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center">
-                                    <i data-feather="user" class="h-7 w-7 text-red-600"></i>
+                    <div data-player-card data-player-name="Jogador 2" data-player-id="#00bkn02" data-player-position="PV" 
+                         class="modern-match-card glass-card cursor-pointer group hover:scale-105 transition-all duration-300 p-6 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="relative mb-4">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-red-100 to-pink-100 flex items-center justify-center group-hover:from-red-200 group-hover:to-pink-200 transition-all duration-300">
+                                    <i data-feather="user" class="h-10 w-10 text-red-600"></i>
                                 </div>
-                                <div class="absolute -top-1 -right-1 bg-green-500 h-3 w-3 rounded-full border-2 border-white"></div>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-lg font-bold text-slate-900">Jogador 2</h3>
-                                <div class="flex items-center justify-between mt-1">
-                                    <span class="text-sm text-slate-600">#00bkn02</span>
-                                    <span class="inline-flex items-center px-2 py-1 bg-red-100 border border-red-300 rounded-full text-xs font-bold text-red-700">PV</span>
+                                <div class="absolute -top-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
+                                    <i data-feather="check" class="h-3 w-3 text-white"></i>
                                 </div>
                             </div>
-                            <i data-feather="chevron-right" class="h-5 w-5 text-slate-400 group-hover:text-red-600 flex-shrink-0"></i>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 2</h3>
+                            <div class="modern-badge text-xs mb-2 bg-red-50 border-red-200 text-red-700">
+                                <span>PV</span>
+                            </div>
+                            <p class="text-sm text-slate-500 font-mono">#00bkn02</p>
                         </div>
                     </div>
 
-                    <!-- Mobile Player Card 3 -->
-                    <div data-player-card data-player-name="Jogador 3" data-player-id="#00bkn03" data-player-position="PV" class="group cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-4 shadow-lg hover:shadow-xl hover:border-red-300 transition-all duration-200 active:scale-98">
-                        <div class="flex items-center space-x-4">
-                            <div class="relative flex-shrink-0">
-                                <div class="h-14 w-14 rounded-full bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center">
-                                    <i data-feather="user" class="h-7 w-7 text-red-600"></i>
+                    <div data-player-card data-player-name="Jogador 3" data-player-id="#00bkn03" data-player-position="PV" 
+                         class="modern-match-card glass-card cursor-pointer group hover:scale-105 transition-all duration-300 p-6 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="relative mb-4">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-100 to-teal-100 flex items-center justify-center group-hover:from-emerald-200 group-hover:to-teal-200 transition-all duration-300">
+                                    <i data-feather="user" class="h-10 w-10 text-emerald-600"></i>
                                 </div>
-                                <div class="absolute -top-1 -right-1 bg-green-500 h-3 w-3 rounded-full border-2 border-white"></div>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-lg font-bold text-slate-900">Jogador 3</h3>
-                                <div class="flex items-center justify-between mt-1">
-                                    <span class="text-sm text-slate-600">#00bkn03</span>
-                                    <span class="inline-flex items-center px-2 py-1 bg-red-100 border border-red-300 rounded-full text-xs font-bold text-red-700">PV</span>
+                                <div class="absolute -top-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
+                                    <i data-feather="check" class="h-3 w-3 text-white"></i>
                                 </div>
                             </div>
-                            <i data-feather="chevron-right" class="h-5 w-5 text-slate-400 group-hover:text-red-600 flex-shrink-0"></i>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Desktop: Grid layout -->
-                <div class="hidden md:grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    <!-- Player Card 1 - Modern Material Design -->
-                    <div data-player-card data-player-name="Jogador 1" data-player-id="#00bkn01" data-player-position="PV" class="group cursor-pointer">
-                        <div class="relative bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-lg hover:shadow-2xl hover:border-red-300 transition-all duration-300 hover:-translate-y-1">
-                            <!-- Player Avatar -->
-                            <div class="flex items-center justify-center mb-4">
-                                <div class="relative">
-                                    <div class="h-16 w-16 rounded-full bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center group-hover:from-red-200 group-hover:to-red-300 transition-all duration-300">
-                                        <i data-feather="user" class="h-8 w-8 text-red-600"></i>
-                                    </div>
-                                    <div class="absolute -top-1 -right-1 bg-green-500 h-4 w-4 rounded-full border-2 border-white"></div>
-                                </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 3</h3>
+                            <div class="modern-badge text-xs mb-2 bg-emerald-50 border-emerald-200 text-emerald-700">
+                                <span>PV</span>
                             </div>
-                            
-                            <!-- Player Info -->
-                            <div class="text-center">
-                                <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 1</h3>
-                                <div class="inline-flex items-center px-3 py-1 bg-red-50 border border-red-200 rounded-full mb-2">
-                                    <span class="text-red-700 font-medium text-sm">PV</span>
-                                </div>
-                                <p class="text-sm text-slate-500 font-mono">#00bkn01</p>
-                            </div>
-                            
-                            <!-- Hover overlay -->
-                            <div class="absolute inset-0 bg-gradient-to-t from-red-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <p class="text-sm text-slate-500 font-mono">#00bkn03</p>
                         </div>
                     </div>
 
-                    <div data-player-card data-player-name="Jogador 2" data-player-id="#00bkn02" data-player-position="PV" class="group cursor-pointer">
-                        <div class="relative bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-lg hover:shadow-2xl hover:border-red-300 transition-all duration-300 hover:-translate-y-1">
-                            <div class="flex items-center justify-center mb-4">
-                                <div class="relative">
-                                    <div class="h-16 w-16 rounded-full bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center group-hover:from-red-200 group-hover:to-red-300 transition-all duration-300">
-                                        <i data-feather="user" class="h-8 w-8 text-red-600"></i>
-                                    </div>
-                                    <div class="absolute -top-1 -right-1 bg-green-500 h-4 w-4 rounded-full border-2 border-white"></div>
+                    <div data-player-card data-player-name="Jogador 4" data-player-id="#00bkn04" data-player-position="PV" 
+                         class="modern-match-card glass-card cursor-pointer group hover:scale-105 transition-all duration-300 p-6 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="relative mb-4">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-amber-100 to-orange-100 flex items-center justify-center group-hover:from-amber-200 group-hover:to-orange-200 transition-all duration-300">
+                                    <i data-feather="user" class="h-10 w-10 text-amber-600"></i>
+                                </div>
+                                <div class="absolute -top-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
+                                    <i data-feather="check" class="h-3 w-3 text-white"></i>
                                 </div>
                             </div>
-                            <div class="text-center">
-                                <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 2</h3>
-                                <div class="inline-flex items-center px-3 py-1 bg-red-50 border border-red-200 rounded-full mb-2">
-                                    <span class="text-red-700 font-medium text-sm">PV</span>
-                                </div>
-                                <p class="text-sm text-slate-500 font-mono">#00bkn02</p>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 4</h3>
+                            <div class="modern-badge text-xs mb-2 bg-amber-50 border-amber-200 text-amber-700">
+                                <span>PV</span>
                             </div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-red-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <p class="text-sm text-slate-500 font-mono">#00bkn04</p>
                         </div>
                     </div>
 
-                    <div data-player-card data-player-name="Jogador 3" data-player-id="#00bkn03" data-player-position="PV" class="group cursor-pointer">
-                        <div class="relative bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-lg hover:shadow-2xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1">
-                            <div class="flex items-center justify-center mb-4">
-                                <div class="relative">
-                                    <div class="h-16 w-16 rounded-full bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center group-hover:from-purple-200 group-hover:to-purple-300 transition-all duration-300">
-                                        <i data-feather="user" class="h-8 w-8 text-purple-600"></i>
-                                    </div>
-                                    <div class="absolute -top-1 -right-1 bg-green-500 h-4 w-4 rounded-full border-2 border-white"></div>
+                    <div data-player-card data-player-name="Jogador 5" data-player-id="#00bkn05" data-player-position="PV" 
+                         class="modern-match-card glass-card cursor-pointer group hover:scale-105 transition-all duration-300 p-6 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="relative mb-4">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-100 to-cyan-100 flex items-center justify-center group-hover:from-blue-200 group-hover:to-cyan-200 transition-all duration-300">
+                                    <i data-feather="user" class="h-10 w-10 text-blue-600"></i>
+                                </div>
+                                <div class="absolute -top-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
+                                    <i data-feather="check" class="h-3 w-3 text-white"></i>
                                 </div>
                             </div>
-                            <div class="text-center">
-                                <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 3</h3>
-                                <div class="inline-flex items-center px-3 py-1 bg-red-50 border border-red-200 rounded-full mb-2">
-                                    <span class="text-red-700 font-medium text-sm">PV</span>
-                                </div>
-                                <p class="text-sm text-slate-500 font-mono">#00bkn03</p>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 5</h3>
+                            <div class="modern-badge text-xs mb-2 bg-blue-50 border-blue-200 text-blue-700">
+                                <span>PV</span>
                             </div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-purple-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <p class="text-sm text-slate-500 font-mono">#00bkn05</p>
                         </div>
                     </div>
 
-                    <div data-player-card data-player-name="Jogador 4" data-player-id="#00bkn04" data-player-position="PV" class="group cursor-pointer">
-                        <div class="relative bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-lg hover:shadow-2xl hover:border-red-300 transition-all duration-300 hover:-translate-y-1">
-                            <div class="flex items-center justify-center mb-4">
-                                <div class="relative">
-                                    <div class="h-16 w-16 rounded-full bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center group-hover:from-red-200 group-hover:to-red-300 transition-all duration-300">
-                                        <i data-feather="user" class="h-8 w-8 text-red-600"></i>
-                                    </div>
-                                    <div class="absolute -top-1 -right-1 bg-green-500 h-4 w-4 rounded-full border-2 border-white"></div>
+                    <div data-player-card data-player-name="Jogador 6" data-player-id="#00bkn06" data-player-position="PV" 
+                         class="modern-match-card glass-card cursor-pointer group hover:scale-105 transition-all duration-300 p-6 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="relative mb-4">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-100 to-fuchsia-100 flex items-center justify-center group-hover:from-purple-200 group-hover:to-fuchsia-200 transition-all duration-300">
+                                    <i data-feather="user" class="h-10 w-10 text-purple-600"></i>
+                                </div>
+                                <div class="absolute -top-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
+                                    <i data-feather="check" class="h-3 w-3 text-white"></i>
                                 </div>
                             </div>
-                            <div class="text-center">
-                                <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 4</h3>
-                                <div class="inline-flex items-center px-3 py-1 bg-red-50 border border-red-200 rounded-full mb-2">
-                                    <span class="text-red-700 font-medium text-sm">PV</span>
-                                </div>
-                                <p class="text-sm text-slate-500 font-mono">#00bkn04</p>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 6</h3>
+                            <div class="modern-badge text-xs mb-2 bg-purple-50 border-purple-200 text-purple-700">
+                                <span>PV</span>
                             </div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-red-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <p class="text-sm text-slate-500 font-mono">#00bkn06</p>
                         </div>
                     </div>
 
-                    <div data-player-card data-player-name="Jogador 5" data-player-id="#00bkn05" data-player-position="PV" class="group cursor-pointer">
-                        <div class="relative bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-lg hover:shadow-2xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1">
-                            <div class="flex items-center justify-center mb-4">
-                                <div class="relative">
-                                    <div class="h-16 w-16 rounded-full bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center group-hover:from-purple-200 group-hover:to-purple-300 transition-all duration-300">
-                                        <i data-feather="user" class="h-8 w-8 text-purple-600"></i>
-                                    </div>
-                                    <div class="absolute -top-1 -right-1 bg-green-500 h-4 w-4 rounded-full border-2 border-white"></div>
+                    <div data-player-card data-player-name="Jogador 7" data-player-id="#00bkn07" data-player-position="PV" 
+                         class="modern-match-card glass-card cursor-pointer group hover:scale-105 transition-all duration-300 p-6 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="relative mb-4">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-rose-100 to-red-100 flex items-center justify-center group-hover:from-rose-200 group-hover:to-red-200 transition-all duration-300">
+                                    <i data-feather="user" class="h-10 w-10 text-rose-600"></i>
+                                </div>
+                                <div class="absolute -top-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
+                                    <i data-feather="check" class="h-3 w-3 text-white"></i>
                                 </div>
                             </div>
-                            <div class="text-center">
-                                <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 5</h3>
-                                <div class="inline-flex items-center px-3 py-1 bg-red-50 border border-red-200 rounded-full mb-2">
-                                    <span class="text-red-700 font-medium text-sm">PV</span>
-                                </div>
-                                <p class="text-sm text-slate-500 font-mono">#00bkn05</p>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 7</h3>
+                            <div class="modern-badge text-xs mb-2 bg-rose-50 border-rose-200 text-rose-700">
+                                <span>PV</span>
                             </div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-purple-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <p class="text-sm text-slate-500 font-mono">#00bkn07</p>
                         </div>
                     </div>
 
-                    <div data-player-card data-player-name="Jogador 6" data-player-id="#00bkn06" data-player-position="PV" class="group cursor-pointer">
-                        <div class="relative bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-lg hover:shadow-2xl hover:border-green-300 transition-all duration-300 hover:-translate-y-1">
-                            <div class="flex items-center justify-center mb-4">
-                                <div class="relative">
-                                    <div class="h-16 w-16 rounded-full bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center group-hover:from-green-200 group-hover:to-green-300 transition-all duration-300">
-                                        <i data-feather="user" class="h-8 w-8 text-green-600"></i>
-                                    </div>
-                                    <div class="absolute -top-1 -right-1 bg-green-500 h-4 w-4 rounded-full border-2 border-white"></div>
+                    <div data-player-card data-player-name="Jogador 8" data-player-id="#00bkn08" data-player-position="PV" 
+                         class="modern-match-card glass-card cursor-pointer group hover:scale-105 transition-all duration-300 p-6 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="relative mb-4">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-lime-100 to-green-100 flex items-center justify-center group-hover:from-lime-200 group-hover:to-green-200 transition-all duration-300">
+                                    <i data-feather="user" class="h-10 w-10 text-lime-600"></i>
+                                </div>
+                                <div class="absolute -top-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
+                                    <i data-feather="check" class="h-3 w-3 text-white"></i>
                                 </div>
                             </div>
-                            <div class="text-center">
-                                <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 6</h3>
-                                <div class="inline-flex items-center px-3 py-1 bg-red-50 border border-red-200 rounded-full mb-2">
-                                    <span class="text-red-700 font-medium text-sm">PV</span>
-                                </div>
-                                <p class="text-sm text-slate-500 font-mono">#00bkn06</p>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 8</h3>
+                            <div class="modern-badge text-xs mb-2 bg-lime-50 border-lime-200 text-lime-700">
+                                <span>PV</span>
                             </div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-green-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <p class="text-sm text-slate-500 font-mono">#00bkn08</p>
                         </div>
                     </div>
 
-                    <div data-player-card data-player-name="Jogador 7" data-player-id="#00bkn07" data-player-position="PV" class="group cursor-pointer">
-                        <div class="relative bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-lg hover:shadow-2xl hover:border-red-300 transition-all duration-300 hover:-translate-y-1">
-                            <div class="flex items-center justify-center mb-4">
-                                <div class="relative">
-                                    <div class="h-16 w-16 rounded-full bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center group-hover:from-red-200 group-hover:to-red-300 transition-all duration-300">
-                                        <i data-feather="user" class="h-8 w-8 text-red-600"></i>
-                                    </div>
-                                    <div class="absolute -top-1 -right-1 bg-green-500 h-4 w-4 rounded-full border-2 border-white"></div>
+                    <div data-player-card data-player-name="Jogador 9" data-player-id="#00bkn09" data-player-position="PV" 
+                         class="modern-match-card glass-card cursor-pointer group hover:scale-105 transition-all duration-300 p-6 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="relative mb-4">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-indigo-100 to-violet-100 flex items-center justify-center group-hover:from-indigo-200 group-hover:to-violet-200 transition-all duration-300">
+                                    <i data-feather="user" class="h-10 w-10 text-indigo-600"></i>
+                                </div>
+                                <div class="absolute -top-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
+                                    <i data-feather="check" class="h-3 w-3 text-white"></i>
                                 </div>
                             </div>
-                            <div class="text-center">
-                                <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 7</h3>
-                                <div class="inline-flex items-center px-3 py-1 bg-red-50 border border-red-200 rounded-full mb-2">
-                                    <span class="text-red-700 font-medium text-sm">PV</span>
-                                </div>
-                                <p class="text-sm text-slate-500 font-mono">#00bkn07</p>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 9</h3>
+                            <div class="modern-badge text-xs mb-2 bg-indigo-50 border-indigo-200 text-indigo-700">
+                                <span>PV</span>
                             </div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-red-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <p class="text-sm text-slate-500 font-mono">#00bkn09</p>
                         </div>
                     </div>
 
-                    <div data-player-card data-player-name="Jogador 8" data-player-id="#00bkn08" data-player-position="PV" class="group cursor-pointer">
-                        <div class="relative bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-lg hover:shadow-2xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1">
-                            <div class="flex items-center justify-center mb-4">
-                                <div class="relative">
-                                    <div class="h-16 w-16 rounded-full bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center group-hover:from-purple-200 group-hover:to-purple-300 transition-all duration-300">
-                                        <i data-feather="user" class="h-8 w-8 text-purple-600"></i>
-                                    </div>
-                                    <div class="absolute -top-1 -right-1 bg-green-500 h-4 w-4 rounded-full border-2 border-white"></div>
+                    <div data-player-card data-player-name="Jogador 10" data-player-id="#00bkn10" data-player-position="PV" 
+                         class="modern-match-card glass-card cursor-pointer group hover:scale-105 transition-all duration-300 p-6 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="relative mb-4">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-teal-100 to-cyan-100 flex items-center justify-center group-hover:from-teal-200 group-hover:to-cyan-200 transition-all duration-300">
+                                    <i data-feather="user" class="h-10 w-10 text-teal-600"></i>
+                                </div>
+                                <div class="absolute -top-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
+                                    <i data-feather="check" class="h-3 w-3 text-white"></i>
                                 </div>
                             </div>
-                            <div class="text-center">
-                                <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 8</h3>
-                                <div class="inline-flex items-center px-3 py-1 bg-red-50 border border-red-200 rounded-full mb-2">
-                                    <span class="text-red-700 font-medium text-sm">PV</span>
-                                </div>
-                                <p class="text-sm text-slate-500 font-mono">#00bkn08</p>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 10</h3>
+                            <div class="modern-badge text-xs mb-2 bg-teal-50 border-teal-200 text-teal-700">
+                                <span>PV</span>
                             </div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-purple-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <p class="text-sm text-slate-500 font-mono">#00bkn10</p>
                         </div>
                     </div>
-
-                    <div data-player-card data-player-name="Jogador 9" data-player-id="#00bkn09" data-player-position="PV" class="group cursor-pointer">
-                        <div class="relative bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-lg hover:shadow-2xl hover:border-red-300 transition-all duration-300 hover:-translate-y-1">
-                            <div class="flex items-center justify-center mb-4">
-                                <div class="relative">
-                                    <div class="h-16 w-16 rounded-full bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center group-hover:from-red-200 group-hover:to-red-300 transition-all duration-300">
-                                        <i data-feather="user" class="h-8 w-8 text-red-600"></i>
-                                    </div>
-                                    <div class="absolute -top-1 -right-1 bg-green-500 h-4 w-4 rounded-full border-2 border-white"></div>
-                                </div>
-                            </div>
-                            <div class="text-center">
-                                <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 9</h3>
-                                <div class="inline-flex items-center px-3 py-1 bg-red-50 border border-red-200 rounded-full mb-2">
-                                    <span class="text-red-700 font-medium text-sm">PV</span>
-                                </div>
-                                <p class="text-sm text-slate-500 font-mono">#00bkn09</p>
-                            </div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-red-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                        </div>
-                    </div>
-
-                    <div data-player-card data-player-name="Jogador 10" data-player-id="#00bkn10" data-player-position="PV" class="group cursor-pointer">
-                        <div class="relative bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-lg hover:shadow-2xl hover:border-green-300 transition-all duration-300 hover:-translate-y-1">
-                            <div class="flex items-center justify-center mb-4">
-                                <div class="relative">
-                                    <div class="h-16 w-16 rounded-full bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center group-hover:from-green-200 group-hover:to-green-300 transition-all duration-300">
-                                        <i data-feather="user" class="h-8 w-8 text-green-600"></i>
-                                    </div>
-                                    <div class="absolute -top-1 -right-1 bg-green-500 h-4 w-4 rounded-full border-2 border-white"></div>
-                                </div>
-                            </div>
-                            <div class="text-center">
-                                <h3 class="text-xl font-bold text-slate-900 mb-2">Jogador 10</h3>
-                                <div class="inline-flex items-center px-3 py-1 bg-red-50 border border-red-200 rounded-full mb-2">
-                                    <span class="text-red-700 font-medium text-sm">PV</span>
-                                </div>
-                                <p class="text-sm text-slate-500 font-mono">#00bkn10</p>
-                            </div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-green-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </section>
     </main>
 
-        <!-- Footer -->
-    <footer class="bg-slate-100 border-t border-slate-200">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="flex flex-col items-center text-center space-y-6">
-                <div>
-                    <p class="text-sm text-slate-500 mb-2">Patrocinadores</p>
-                    <div class="sponsor-carousel mx-auto max-w-3xl">
-                        <div class="sponsor-track" aria-hidden="false">
-                            <div class="sponsor-item">
-                                <div class="sponsor-card">
-                                    <div class="sponsor-logo"><img src="s4codeworks.svg" alt="S4CodeWorks Logo"></div>
-                                    <div class="sponsor-name">S4CodeWorks</div>
-                                    <a class="sponsor-btn" href="#" target="_blank" rel="noopener">Visitar site</a>
-                                    <div class="sponsor-socials">
-                                        <a href="#" aria-label="Instagram" title="Instagram">
-                                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><circle cx="17.5" cy="6.5" r="0.5"/></svg>
-                                        </a>
-                                        <a href="#" aria-label="TikTok" title="TikTok">
-                                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M9 3v10.5A4.5 4.5 0 1 0 13.5 18V7h3V3H9z"/></svg>
-                                        </a>
-                                        <a href="#" aria-label="WhatsApp" title="WhatsApp">
-                                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.8 14.2c-.4.6-1.2 1.3-2.5 1.8-1 .4-1.7.4-2.2.2-.5-.2-1.3-.6-2.1-1.3C5.2 16.6 4.8 15.9 4.5 15.3c-.3-.6-.6-1.2-.3-1.9.3-.7 1-1.2 1.4-1.6.4-.4.7-.6 1.1-.3.4.3 1.2 1 1.9 1.6.7.6 1.4.9 2 .9.2 0 .5-.1.7-.2.3-.1.8-.3 1.1-.2.3.1.8.4 1.2.8.4.4.7.9.4 1.5z"/></svg>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sponsor-item">
-                                <div class="sponsor-card">
-                                    <div class="sponsor-logo"><img src="s4codeworks.svg" alt="S4CodeWorks Logo"></div>
-                                    <div class="sponsor-name">S4CodeWorks</div>
-                                    <a class="sponsor-btn" href="#" target="_blank" rel="noopener">Visitar site</a>
-                                    <div class="sponsor-socials">
-                                        <a href="#" aria-label="Instagram" title="Instagram">
-                                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><circle cx="17.5" cy="6.5" r="0.5"/></svg>
-                                        </a>
-                                        <a href="#" aria-label="TikTok" title="TikTok">
-                                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M9 3v10.5A4.5 4.5 0 1 0 13.5 18V7h3V3H9z"/></svg>
-                                        </a>
-                                        <a href="#" aria-label="WhatsApp" title="WhatsApp">
-                                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.8 14.2c-.4.6-1.2 1.3-2.5 1.8-1 .4-1.7.4-2.2.2-.5-.2-1.3-.6-2.1-1.3C5.2 16.6 4.8 15.9 4.5 15.3c-.3-.6-.6-1.2-.3-1.9.3-.7 1-1.2 1.4-1.6.4-.4.7-.6 1.1-.3.4.3 1.2 1 1.9 1.6.7.6 1.4.9 2 .9.2 0 .5-.1.7-.2.3-.1.8-.3 1.1-.2.3.1.8.4 1.2.8.4.4.7.9.4 1.5z"/></svg>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        </div>
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-100 border-t border-slate-900/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="text-center">
+                <div class="flex items-center justify-center gap-3 mb-6">
+                    <div class="header-logo-wrap bg-slate-900">
+                        <img src="logo-england.svg" alt="England" class="header-logo">
                     </div>
+                    <span class="text-2xl font-bold text-white">England</span>
                 </div>
-                <p class="text-sm text-slate-500 pt-4">
+                <p class="text-slate-400 mb-6 max-w-md mx-auto">
+                    Seleção Principal de MamoBall. Organizados, competitivos e vencedores.
+                </p>
+                <div class="flex items-center justify-center gap-4 mb-8">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition">
+                        <i data-feather="instagram" class="h-5 w-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition">
+                        <i data-feather="twitter" class="h-5 w-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition">
+                        <i data-feather="youtube" class="h-5 w-5"></i>
+                    </a>
+                </div>
+                <p class="text-sm text-slate-500">
                     &copy; 2025 England. Todos os direitos reservados.
                 </p>
             </div>
         </div>
     </footer>
 
-    <!-- Player Drawer - Material 3 Expressive -->
-    <div id="player-drawer" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-40 hidden" role="dialog" aria-modal="true">
-        <div id="player-drawer-panel" class="fixed bottom-0 left-0 right-0 bg-white shadow-2xl rounded-t-3xl transform translate-y-full transition-transform duration-300 ease-in-out border-t-2 border-slate-200" style="max-height: 65vh; touch-action: none;">
+    <!-- Player Drawer - Modern Design -->
+    <div id="player-drawer" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden" role="dialog" aria-modal="true">
+        <div id="player-drawer-panel" class="fixed bottom-0 left-0 right-0 bg-white shadow-2xl rounded-t-3xl transform translate-y-full transition-transform duration-300 ease-in-out" style="max-height: 75vh;">
             <!-- Drag Handle -->
-            <div class="py-3 flex justify-center cursor-grab touch-none">
-                <div class="w-12 h-2 bg-slate-300 rounded-full"></div>
+            <div class="py-3 flex justify-center cursor-grab">
+                <div class="w-12 h-1.5 bg-slate-300 rounded-full"></div>
             </div>
             
             <!-- Header -->
-            <div class="flex justify-between items-center px-6 pb-4 border-b border-slate-200">
-                <div class="flex items-center space-x-3">
-                    <div class="h-12 w-12 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
-                        <i data-feather="user" class="h-6 w-6 text-blue-600"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-2xl font-bold text-slate-900" id="player-name">Jogador</h2>
-                        <div class="inline-flex items-center px-2 py-1 bg-red-50 border border-red-200 rounded-full">
-                            <span class="text-red-700 font-medium text-xs" id="player-position">PV</span>
-                        </div>
-                    </div>
+            <div class="px-6 pb-6 border-b border-slate-200">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-bold text-slate-900" id="player-name">Jogador</h2>
+                    <button id="close-player-drawer-button" class="p-2 text-slate-600 hover:bg-slate-100 rounded-full transition">
+                        <i data-feather="x" class="h-5 w-5"></i>
+                    </button>
                 </div>
-                <button id="close-player-drawer-button" class="p-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-full transition-all duration-200">
-                    <span class="sr-only">Fechar</span>
-                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
+                <div class="flex items-center gap-3">
+                    <span class="modern-badge text-xs" id="player-position">PV</span>
+                    <span class="text-sm text-slate-600 font-mono" id="player-id">#00bkn00</span>
+                </div>
             </div>
             
             <!-- Content -->
-            <div class="p-6 overflow-y-auto" style="max-height: calc(65vh - 120px);">
-                <div class="space-y-4">
-                    <!-- Player ID Card -->
-                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
-                        <div class="flex items-center space-x-3">
-                            <div class="p-2 bg-slate-200 rounded-full">
-                                <i data-feather="hash" class="h-4 w-4 text-slate-600"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm font-medium text-slate-600">ID do Jogador</p>
-                                <p class="text-lg font-bold text-slate-900 font-mono" id="player-id">#00bkn00</p>
-                            </div>
+            <div class="p-6 overflow-y-auto" style="max-height: calc(75vh - 140px);">
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2 bg-indigo-100 rounded-full">
+                            <i data-feather="activity" class="h-5 w-5 text-indigo-600"></i>
                         </div>
+                        <h3 class="text-lg font-bold text-slate-900">Estatísticas</h3>
                     </div>
-                    
-                    <!-- Stats Placeholder -->
-                    <div class="bg-gradient-to-r from-blue-50 to-slate-50 rounded-2xl p-4 border border-blue-200">
-                        <div class="flex items-center mb-3"><i data-feather="bar-chart" class="h-5 w-5 mr-2 text-slate-700"></i><h3 class="text-lg font-semibold text-slate-900">Estatísticas</h3></div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div class="text-center p-3 bg-white rounded-xl border border-slate-200">
-                                <p class="text-2xl font-bold text-blue-600">--</p>
-                                <p class="text-xs text-slate-600">Jogos</p>
-                            </div>
-                            <div class="text-center p-3 bg-white rounded-xl border border-slate-200">
-                                <p class="text-2xl font-bold text-green-600">--</p>
-                                <p class="text-xs text-slate-600">Gols</p>
-                            </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center p-4 bg-white rounded-xl border border-slate-200">
+                            <p class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">--</p>
+                            <p class="text-xs text-slate-600 mt-1">Jogos</p>
                         </div>
-                    </div>
-                    
-                    <!-- Status -->
-                    <div class="flex items-center justify-center py-2">
-                        <div class="flex items-center space-x-2 px-4 py-2 bg-red-50 border border-red-200 rounded-full">
-                            <div class="h-2 w-2 bg-green-500 rounded-full"></div>
-                            <span class="text-red-700 font-medium text-sm">Ativo</span>
+                        <div class="text-center p-4 bg-white rounded-xl border border-slate-200">
+                            <p class="text-2xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">--</p>
+                            <p class="text-xs text-slate-600 mt-1">Gols</p>
                         </div>
                     </div>
                 </div>
@@ -600,4 +487,3 @@
     </script>
 </body>
 </html>
-
